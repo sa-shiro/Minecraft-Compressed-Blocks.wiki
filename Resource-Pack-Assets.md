@@ -176,6 +176,21 @@ Crate blockstates use horizontal `facing` variants. The block model can use
 texture for `item`, and `compressedblocks:block/level_0` for `number`. The block item model should point to the block
 model. Repeat using each crate prefix and the matching level overlay.
 
+### Finding the correct source texture
+
+**Important:** Block and item model texture references must use the actual resource location of the source block's or item's texture. Do not assume that the texture path matches its registry ID.
+
+For example, a block registered as `examplemod:marble` might use `examplemod:block/marble` as its texture, but the actual resource location can differ.
+
+To determine the correct texture resource location:
+
+1. **Inspect the source mod's JAR file.** Open it as an archive and examine its `assets/<modid>/models/` and `assets/<modid>/textures/` directories. Inspect the relevant block or item model JSON and follow its texture references, including parent models and texture variables, to identify the actual texture.
+2. **Alternatively, use an appropriate mod or resource-inspection tool** to identify the texture used by the target block or item in-game.
+
+Texture references omit the `textures/` directory and the `.png` extension. For example, `assets/examplemod/textures/block/marble.png` is referenced as `examplemod:block/marble`.
+
+Always use the resolved texture resource location in your custom model JSON. The source texture may use a different name or path from the block or item registry ID.
+
 ## Language names
 
 Add a language file to the resource pack for every compressed block and crate. For example:
