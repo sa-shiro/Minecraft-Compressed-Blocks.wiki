@@ -176,7 +176,7 @@ Crate blockstates use horizontal `facing` variants. The block model can use
 texture for `item`, and `compressedblocks:block/level_0` for `number`. The block item model should point to the block
 model. Repeat using each crate prefix and the matching level overlay.
 
-### Finding the correct source texture
+## Finding the correct source texture
 
 **Important:** Block and item model texture references must use the actual resource location of the source block's or item's texture. Do not assume that the texture path matches its registry ID.
 
